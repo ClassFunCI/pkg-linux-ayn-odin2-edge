@@ -6,7 +6,7 @@ pipeline {
         stage('Download Config') {
             steps {
                 dir('jenkins-utils') {
-                    git 'https://gitlab.classfun.cn:4443/renegade-project/jenkins-utils'
+                    git 'https://gitea.classfun.cn:4443/ci/jenkins-utils'
                 }
             }
         }
