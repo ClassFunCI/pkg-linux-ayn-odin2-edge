@@ -1,6 +1,6 @@
 pkgbase = linux-ayn-odin2-edge
 	pkgver = 6.8.0.cc6089c03c04
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/edk2-porting/linux-next/
 	arch = aarch64
 	license = GPL2

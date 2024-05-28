@@ -2,7 +2,7 @@
 
 pkgbase=linux-ayn-odin2-edge
 pkgver=6.8.0.cc6089c03c04
-pkgrel=1
+pkgrel=2
 arch=(aarch64)
 url="https://github.com/edk2-porting/linux-next/"
 license=(GPL2)
@@ -50,10 +50,11 @@ pkgver() {
 	local VERSION="$(awk '$1=="VERSION"{print $3}' Makefile)"
 	local PATCHLEVEL="$(awk '$1=="PATCHLEVEL"{print $3}' Makefile)"
 	local SUBLEVEL="$(awk '$1=="SUBLEVEL"{print $3}' Makefile)"
+	local COMMITNO=".r$(git rev-list --count HEAD)"
 	local EXTRAVERSION="$(awk '$1=="EXTRAVERSION"{print $3}' Makefile)"
 	local COMMIT="$(git rev-parse --short=12 HEAD)"
 	EXTRAVERSION="${EXTRAVERSION//-/.}"
-	echo "${VERSION}.${PATCHLEVEL}.${SUBLEVEL}${EXTRAVERSION}.${COMMIT}"
+	echo "${VERSION}.${PATCHLEVEL}.${SUBLEVEL}${COMMITNO}${EXTRAVERSION}.${COMMIT}"
 }
 
 prepare() {
